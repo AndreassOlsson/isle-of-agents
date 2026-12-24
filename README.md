@@ -33,7 +33,9 @@ The names and places are set up for my own board. You have agents, so let one of
 
 ## Your key
 
-There is no server. The page reads your board straight from Linear to your browser, it never writes anything, and the security headers let it talk to `api.linear.app` and nobody else. The code that touches your key is in [`src/board/auth.js`](src/board/auth.js). Give it a key with **Read** only.
+There is no server. The page reads your board straight from Linear to your browser, it never writes anything, and the security headers let it talk to its own address and `api.linear.app`, nobody else. The code that touches your key is in [`src/board/auth.js`](src/board/auth.js). Give it a key with **Read** only.
+
+On [isleofagents.com](https://isleofagents.com) I count visitors with Vercel Web Analytics: a page view, where you came from, country and browser, without cookies. The counter is never loaded while a board is connected, and it never sees what's on it. Your own copy counts nobody. It's all in [`src/visitors.js`](src/visitors.js).
 
 ## Put it online
 
