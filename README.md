@@ -1,5 +1,7 @@
 # Isle of Agents
 
+https://github.com/user-attachments/assets/56b83982-6649-425d-99a9-6659d31a3766
+
 ![A snowy low-poly island at night. Miners in Santa hats swing their hammers under strings of lights, and one at the front edge holds up a lantern.](docs/island.jpg)
 
 I have a lot of agents working on my Linear board, and I got tired of looking at a list. So now it's an island.
