@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>%NAME%: your Linear board, as a little island</title>
+    <meta
+      name="description"
+      content="Every issue is a worker. When one of your agents needs you, it walks to the edge and holds up a lantern."
+    />
+    <meta name="author" content="Andreas Olsson" />
+    <meta name="theme-color" content="#0c1220" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="%SITE%/" />
+    <meta property="og:url" content="%SITE%/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="%NAME%: your Linear board, as a little island" />
+    <meta
+      property="og:description"
+      content="Every issue is a worker. When one of your agents needs you, it walks to the edge and holds up a lantern."
+    />
+    <meta property="og:image" content="%SITE%/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A snowy low-poly island at night where miners in Santa hats work under strings of lights"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="stage">
+      <canvas role="img" aria-label="An island where every worker is one issue, standing where its status puts it"></canvas>
+    </div>
+
+    <header>
+      <h1 id="name">%NAME%</h1>
+      <p>Every issue on your Linear board is a worker. When one needs you, it holds up a lantern.</p>
+      <a id="by" target="_blank" rel="noopener"></a>
+    </header>
+    <nav>
+      <a data-repo class="round" aria-label="The code on GitHub" title="The code on GitHub"
+        ><svg viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+          /></svg
+      ></a>
+      <button id="open" type="button">Connect your Linear</button>
+    </nav>
+    <p id="trouble" role="status" hidden></p>
+    <p id="empty" hidden>Nobody here right now. Nothing on this board has a place on the island.</p>
+    <p id="loading" role="status">Fetching your crew</p>
+
+    <div class="bar" role="toolbar" aria-label="What you can do">
+      <div id="acts" style="display: contents">
+        <button id="answer" type="button" hidden><span>Answer</span> <i>2</i></button>
+        <button id="new" type="button" aria-label="New issue">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg><span>New issue</span>
+        </button>
+        <button id="watch" type="button" aria-pressed="false" aria-label="Watch">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z" />
+            <circle cx="10" cy="10" r="2.3" /></svg
+          ><span>Watch</span>
+        </button>
+        <button id="back" type="button" hidden aria-label="Whole island">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3v5H3M12 3v5h5M8 17v-5H3M12 17v-5h5" /></svg
+          ><span>Whole island</span>
+        </button>
+        <button id="sound" class="sq" type="button" aria-pressed="false" aria-label="Sound" title="Sound">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M3 8v4h3l4 3.4V4.6L6 8z" />
+            <path class="w" d="M13 7.4a4 4 0 0 1 0 5.2M15.4 5.2a7 7 0 0 1 0 9.6" />
+            <path class="x" d="M13.4 8l4 4M17.4 8l-4 4" />
+          </svg>
+        </button>
+        <button id="season" class="sq" type="button" aria-label="Season"></button>
+        <button id="light" class="sq" type="button" aria-label="Day or night" title="Day or night">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path id="moon" d="M16 11.6A6.6 6.6 0 0 1 8.4 4a6.6 6.6 0 1 0 7.6 7.6z" />
+            <path
+              id="sun"
+              d="M10 6.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zM10 2v1.6M10 16.4V18M2 10h1.6M16.4 10H18M4.4 4.4l1 1M14.6 14.6l1 1M4.4 15.6l1-1M14.6 5.4l1-1"
+            />
+          </svg>
+        </button>
+      </div>
+      <form id="form" hidden>
+        <input
+          id="title"
+          maxlength="80"
+          autocomplete="off"
+          aria-label="What should get done?"
+          placeholder="What should get done?"
+        /><button type="submit">Send them in</button>
+      </form>
+    </div>
+
+    <dialog id="connect" aria-labelledby="connect-h">
+      <button data-close type="button" class="round" aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+      <h2 id="connect-h">Connect with your personal Linear account</h2>
+      <p>
+        The page can look at your board and nothing else. Your issues go from Linear straight to this browser: there is no server
+        in between, and <a data-repo target="_blank" rel="noopener">the code is open</a>.
+      </p>
+      <button id="signin" type="button" class="main" hidden>Continue with Linear</button>
+      <details id="bykey">
+        <summary>Use a personal API key</summary>
+        <p>
+          In Linear, open
+          <a href="https://linear.app/settings/account/security" target="_blank" rel="noopener">Security &amp; access</a>, make a
+          new key and give it <b>Read</b> only.
+        </p>
+        <form id="keyform">
+          <input
+            id="key"
+            type="password"
+            required
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Personal API key"
+            placeholder="lin_api_…"
+          /><button class="main">Connect</button>
+        </form>
+      </details>
+      <label><input id="remember" type="checkbox" /> Remember it on this computer</label>
+      <p id="wrong" role="alert"></p>
+      <p class="aside">
+        Would you rather run it yourself? <a data-repo target="_blank" rel="noopener">Clone it</a> and hand
+        <a data-repo="/blob/main/SETUP.md" target="_blank" rel="noopener">SETUP.md</a> to your agent. It will fit the island to
+        your own statuses. This is a fan project, not made by or affiliated with Linear.
+      </p>
+    </dialog>
+
+    <dialog id="account" aria-labelledby="account-h">
+      <button data-close type="button" class="round" aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+      <h2 id="account-h">Your board</h2>
+      <p id="who"></p>
+      <label class="row"
+        >Team
+        <select id="team"></select
+      ></label>
+      <label><input id="hide" type="checkbox" /> Hide titles and numbers, for a screenshot</label>
+      <p class="aside">
+        Somebody standing in the wrong place? Your own copy can have your own rules: hand
+        <a data-repo="/blob/main/SETUP.md" target="_blank" rel="noopener">SETUP.md</a> to your agent.
+      </p>
+      <button id="leave" type="button">Disconnect</button>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

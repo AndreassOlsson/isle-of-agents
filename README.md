@@ -1,0 +1,48 @@
+# Isle of Agents
+
+![A snowy low-poly island at night. Miners in Santa hats swing their hammers under strings of lights, and one at the front edge holds up a lantern.](docs/island.jpg)
+
+I have a lot of agents working on my Linear board, and I got tired of looking at a list. So now it's an island.
+
+Made by [Andreas Olsson](https://github.com/AndreassOlsson).
+
+Every issue is a worker. In progress means they're hammering away in the middle. In review means they're standing in line to show you what they made. When one needs you, it walks out to the edge and holds up a lantern.
+
+The island follows the calendar: snow, lights and Santa hats now, then spring, a mine in summer, and Halloween. All the sound is made in code.
+
+![The same island in winter, spring, summer and at Halloween](docs/seasons.jpg)
+
+## Run it
+
+```bash
+git clone https://github.com/AndreassOlsson/isle-of-agents
+cd isle-of-agents
+npm install
+npm run dev
+```
+
+You get a made-up board first. Press **Connect your Linear** for your own.
+
+## Make it yours
+
+The names and places are set up for my own board. You have agents, so let one of them fix that. Open the folder with it and say:
+
+> Read SETUP.md and set this island up for my Linear board.
+
+[SETUP.md](SETUP.md) tells it what this is, which file holds the names, and how to change the animations or make a season of its own.
+
+## Your key
+
+There is no server. The page reads your board straight from Linear to your browser, it never writes anything, and the security headers let it talk to `api.linear.app` and nobody else. The code that touches your key is in [`src/board/auth.js`](src/board/auth.js). Give it a key with **Read** only.
+
+## Put it online
+
+It's a plain Vite site, so import it in Vercel and you're done. Everybody who opens it connects their own board. For a **Continue with Linear** button, see [SETUP.md](SETUP.md#a-continue-with-linear-button).
+
+## Not from Linear
+
+Isle of Agents is a fan project. It is not made by, affiliated with or endorsed by Linear, it just reads their API. The tune at Christmas is Mykola Leontovych's *Shchedryk* (1916), better known as Carol of the Bells, played by code.
+
+## License
+
+MIT. Built with [three.js](https://threejs.org) and [Familjen Grotesk](https://github.com/Familjen-Sthlm/Familjen-Grotesk).
