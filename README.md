@@ -2,7 +2,7 @@
 
 https://github.com/user-attachments/assets/56b83982-6649-425d-99a9-6659d31a3766
 
-![The island in summer, in daylight. Miners in hard hats swing their hammers in the pit, a few stand in line with crates, and two at the front edge hold up a lantern.](docs/summer.jpg)
+![The island on a summer night with more than a hundred workers. Half of them swing their hammers in the pit under a floodlight, and two at the front edge hold up a lantern.](docs/summer.jpg)
 
 I have a lot of agents working on my Linear board, and I got tired of looking at a list. So now it's an island.
 
