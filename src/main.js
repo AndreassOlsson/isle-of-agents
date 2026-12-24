@@ -10,6 +10,7 @@ import { seasonMenu, remembered } from './seasons/menu.js';
 import { Demo } from './board/demo.js';
 import { Linear, whoami } from './board/linear.js';
 import * as auth from './board/auth.js';
+import { counting, countVisitor } from './visitors.js';
 
 const $ = (s) => document.querySelector(s),
   query = new URLSearchParams(location.search),
@@ -61,6 +62,7 @@ const live = await board().catch((e) => {
 });
 document.body.classList.remove('waiting');
 document.body.classList.toggle('live', !!live);
+if (!auth.connected()) countVisitor();
 
 // ---- the island ----------------------------------------------------------------------------------------------------
 const sky = (n) => {
@@ -157,6 +159,7 @@ if (live) {
     location.reload();
   };
 } else {
+  $('#counted').hidden = !counting();
   $('#signin').hidden = !auth.canSignIn();
   $('#bykey').open = !auth.canSignIn();
   $('#signin').onclick = () => auth.signIn($('#remember').checked);

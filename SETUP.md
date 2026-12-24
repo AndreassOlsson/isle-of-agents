@@ -78,5 +78,6 @@ The client id is not a secret. The client *secret* is, and the island never need
 Keep these true, or change the text in the page and the README too:
 
 - It reads and never writes. There are no mutations.
-- Nothing is sent anywhere but to `api.linear.app`. `vercel.json` enforces it. On another host than Vercel, send the same headers.
+- What is on the board is never sent anywhere, and the key only goes to `api.linear.app`. `vercel.json` stops the page from talking to anybody but Linear and its own address. On another host than Vercel, send the same headers.
+- Visitors are counted on the address in `countVisitorsOn`, and nowhere else. The counter is never loaded while a board is connected, and never gets what stands after the `?` in the address. Set it to `null` for a copy that should count nobody whatever its address is.
 - It asks every 30 seconds, only while the page is in view, and backs off when Linear says so. Linear would rather not be polled at all, so don't make it faster.

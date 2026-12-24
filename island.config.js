@@ -72,6 +72,10 @@ export default {
   // 'automatic' follows the calendar (src/seasons/when.js). Or 'winter', 'spring', 'summer', 'halloween'.
   season: 'automatic',
 
+  // Visitors are counted with Vercel Web Analytics on this address only (src/visitors.js). Yours counts nobody, unless you
+  // write your own address here and turn Analytics on in Vercel. null: never.
+  countVisitorsOn: 'isleofagents.com',
+
   // The client id of a Linear OAuth app turns on the "Continue with Linear" button. Without one, people paste a key.
   // It is not a secret. Set VITE_LINEAR_CLIENT_ID where you deploy, or write it here.
   linearClientId: import.meta.env?.VITE_LINEAR_CLIENT_ID || '',

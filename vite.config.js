@@ -2,7 +2,7 @@ import { defineConfig, loadEnv } from 'vite';
 import island from './island.config.js';
 import vercel from './vercel.json' with { type: 'json' };
 
-// The page may talk to Linear and to nobody else. Vercel sends these headers, and so does `npm run preview`.
+// The page may talk to Linear and its own address, and to nobody else. Vercel sends these headers, and so does `npm run preview`.
 const headers = Object.fromEntries(vercel.headers[0].headers.map((h) => [h.key, h.value]));
 
 export default defineConfig(({ mode }) => {
